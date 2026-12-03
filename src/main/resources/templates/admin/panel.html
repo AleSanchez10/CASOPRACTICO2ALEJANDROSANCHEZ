@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Administración', ~{::section})}">
+<section>
+    <h1>Administración</h1>
+    <div class="d-flex flex-wrap gap-3">
+        <a class="btn btn-dark" th:href="@{/admin/peliculas}">Películas</a>
+        <a class="btn btn-dark" th:href="@{/admin/funciones}">Funciones</a>
+        <a class="btn btn-dark" th:href="@{/admin/usuarios}">Usuarios</a>
+    </div>
+</section>
+</html>

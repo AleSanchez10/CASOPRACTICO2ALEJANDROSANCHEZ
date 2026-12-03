@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Películas', ~{::section})}">
+<section>
+    <a th:href="@{/admin/peliculas}">Volver a películas</a>
+    <h1 th:text="${id == null ? 'Agregar registro' : 'Editar registro'}"></h1>
+    <form class="formulario" th:action="${id == null} ? @{/admin/peliculas/nuevo} : @{/admin/peliculas/{id}(id=${id})}" th:object="${datos}" method="post">
+            <div class="mb-3">
+        <label class="form-label" for="titulo">Título</label>
+        <input class="form-control" id="titulo" type="text" th:field="*{titulo}" required maxlength="150">
+        <div class="text-danger" th:errors="*{titulo}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="genero">Género</label>
+        <input class="form-control" id="genero" type="text" th:field="*{genero}" required maxlength="80">
+        <div class="text-danger" th:errors="*{genero}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="duracion">Duración (min)</label>
+        <input class="form-control" id="duracion" type="number" th:field="*{duracion}" required min="1" max="65535">
+        <div class="text-danger" th:errors="*{duracion}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="sinopsis">Sinopsis</label>
+        <textarea class="form-control" id="sinopsis" th:field="*{sinopsis}" required maxlength="1000" rows="4"></textarea>
+        <div class="text-danger" th:errors="*{sinopsis}"></div>
+    </div>
+        <button class="btn btn-dark">Guardar</button>
+    </form>
+</section>
+</html>

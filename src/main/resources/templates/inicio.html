@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Inicio', ~{::section})}">
+<section>
+    <div class="portada">
+        <h1>Cine Luciérnaga</h1>
+        <p>Elegí una función y reservá tus entradas.</p>
+        <a class="btn btn-warning" th:href="@{/cartelera}">Ver cartelera</a>
+    </div>
+    <h2 class="h4 mt-4">Tráiler</h2>
+    <div class="ratio ratio-16x9 video">
+        <iframe src="https://www.youtube-nocookie.com/embed/8g18jFHCLXk" title="Tráiler de Duna" loading="lazy" allowfullscreen></iframe>
+    </div>
+</section>
+</html>

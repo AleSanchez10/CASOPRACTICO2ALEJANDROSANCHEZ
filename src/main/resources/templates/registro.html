@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Registro', ~{::section})}">
+<section>
+    <h1>Crear cuenta</h1>
+    <form class="formulario" th:action="@{/registro}" th:object="${datos}" method="post">
+    <div class="mb-3">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input class="form-control" id="nombre" type="text" th:field="*{nombre}" required maxlength="150">
+        <div class="text-danger" th:errors="*{nombre}"></div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="correo">Correo</label>
+        <input class="form-control" id="correo" type="email" th:field="*{correo}" required maxlength="200">
+        <div class="text-danger" th:errors="*{correo}"></div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="clave">Contraseña</label>
+        <input class="form-control" id="clave" type="password" name="clave" required minlength="8" maxlength="72" autocomplete="new-password">
+        <div class="text-danger" th:errors="*{clave}"></div>
+    </div>
+        <button class="btn btn-dark">Registrarme</button>
+    </form>
+</section>
+</html>

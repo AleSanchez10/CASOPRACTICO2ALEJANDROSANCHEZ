@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Cartelera', ~{::section})}">
+<section>
+    <h1>Cartelera</h1>
+    <form class="row g-3 align-items-end mb-4" th:action="@{/cartelera}" method="get">
+        <div class="col-sm-6 col-lg"><label class="form-label" for="titulo">Título</label>
+            <input class="form-control" id="titulo" name="titulo" type="search" th:value="${param.titulo == null ? '' : param.titulo[0]}">
+        </div>
+        <div class="col-sm-6 col-lg"><label class="form-label" for="genero">Género</label>
+            <input class="form-control" id="genero" name="genero" type="search" th:value="${param.genero == null ? '' : param.genero[0]}">
+        </div>
+        <div class="col-sm-6 col-lg"><label class="form-label" for="desde">Desde</label>
+            <input class="form-control" id="desde" name="desde" type="date" th:value="${param.desde == null ? '' : param.desde[0]}">
+        </div>
+        <div class="col-sm-6 col-lg"><label class="form-label" for="hasta">Hasta</label>
+            <input class="form-control" id="hasta" name="hasta" type="date" th:value="${param.hasta == null ? '' : param.hasta[0]}">
+        </div>
+        <div class="col-lg-auto"><button class="btn btn-dark">Filtrar</button> <a class="btn btn-outline-dark" th:href="@{/cartelera}">Limpiar</a></div>
+    </form>
+    <p th:if="${#lists.isEmpty(funciones)}">No hay funciones para estos filtros.</p>
+    <div class="row g-3">
+        <article class="col-md-6 col-lg-4" th:each="f : ${funciones}">
+            <div class="card h-100"><div class="card-body">
+                <p class="text-secondary mb-1" th:text="${f.pelicula.genero + ' · ' + f.pelicula.duracionMin + ' min'}"></p>
+                <h2 class="h4" th:text="${f.pelicula.titulo}"></h2>
+                <p th:text="${f.pelicula.sinopsis}"></p>
+                <p th:text="${f.sala + ' · ' + #temporals.format(f.fechaHora, 'dd/MM/yyyy HH:mm')}"></p>
+                <p th:text="${'₡' + f.precio}"></p>
+                <form sec:authorize="hasRole('USUARIO')" th:action="@{/reservas}" method="post">
+                    <input type="hidden" name="funcionId" th:value="${f.id}">
+                    <label class="form-label" th:for="${'cantidad-' + f.id}">Entradas</label>
+                    <input class="form-control mb-2" th:id="${'cantidad-' + f.id}" name="cantidad" type="number" min="1" th:max="${f.capacidad}" value="1" required>
+                    <button class="btn btn-dark">Reservar</button>
+                </form>
+                <a sec:authorize="isAnonymous()" th:href="@{/login}">Iniciar sesión para reservar</a>
+            </div></div>
+        </article>
+    </div>
+</section>
+</html>

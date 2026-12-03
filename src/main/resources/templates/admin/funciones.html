@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Funciones', ~{::section})}">
+<section>
+    <a th:href="@{/admin}">Administración</a>
+    <h1>Funciones</h1>
+    <a class="btn btn-dark mb-3" th:href="@{/admin/funciones/nuevo}">Agregar</a>
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Película</th><th>Sala</th><th>Fecha y hora</th><th>Precio</th><th>Capacidad</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody><tr th:each="r : ${registros}">
+            <td th:text="${r.pelicula.titulo}"></td><td th:text="${r.sala}"></td><td th:text="${#temporals.format(r.fechaHora, 'dd/MM/yyyy HH:mm')}"></td><td th:text="${r.precio}"></td><td th:text="${r.capacidad}"></td>
+            <td th:text="${r.activa ? 'Activo' : 'Inactivo'}"></td>
+            <td><a th:href="@{/admin/funciones/{id}(id=${r.id})}">Ver y editar</a>
+                <form class="d-inline" th:if="${r.activa}" th:action="@{/admin/funciones/{id}/desactivar(id=${r.id})}" method="post">
+                    <button class="btn btn-outline-danger btn-sm ms-2">Desactivar</button>
+                </form>
+            </td>
+        </tr></tbody>
+    </table></div>
+</section>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Funciones', ~{::section})}">
+<section>
+    <a th:href="@{/admin/funciones}">Volver a funciones</a>
+    <h1 th:text="${id == null ? 'Agregar registro' : 'Editar registro'}"></h1>
+    <form class="formulario" th:action="${id == null} ? @{/admin/funciones/nuevo} : @{/admin/funciones/{id}(id=${id})}" th:object="${datos}" method="post">
+        <div class="mb-3"><label for="peliculaId" class="form-label">Película</label><select id="peliculaId" class="form-select" th:field="*{peliculaId}" required><option value="">Elegí una película</option><option th:each="o : ${opciones}" th:value="${o.id}" th:text="${o.titulo}"></option></select><div th:errors="*{peliculaId}" class="text-danger"></div></div>    <div class="mb-3">
+        <label class="form-label" for="sala">Sala</label>
+        <input class="form-control" id="sala" type="text" th:field="*{sala}" required maxlength="50">
+        <div class="text-danger" th:errors="*{sala}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="fecha">Fecha y hora</label>
+        <input class="form-control" id="fecha" type="datetime-local" th:field="*{fecha}" required>
+        <div class="text-danger" th:errors="*{fecha}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="precio">Precio (₡)</label>
+        <input class="form-control" id="precio" type="number" th:field="*{precio}" required min="0" max="99999999.99" step="0.01">
+        <div class="text-danger" th:errors="*{precio}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="capacidad">Capacidad</label>
+        <input class="form-control" id="capacidad" type="number" th:field="*{capacidad}" required min="1" max="65535">
+        <div class="text-danger" th:errors="*{capacidad}"></div>
+    </div>
+        <button class="btn btn-dark">Guardar</button>
+    </form>
+</section>
+</html>

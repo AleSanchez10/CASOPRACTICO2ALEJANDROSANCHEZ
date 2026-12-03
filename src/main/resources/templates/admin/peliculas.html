@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Películas', ~{::section})}">
+<section>
+    <a th:href="@{/admin}">Administración</a>
+    <h1>Películas</h1>
+    <a class="btn btn-dark mb-3" th:href="@{/admin/peliculas/nuevo}">Agregar</a>
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Título</th><th>Género</th><th>Duración (min)</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody><tr th:each="r : ${registros}">
+            <td th:text="${r.titulo}"></td><td th:text="${r.genero}"></td><td th:text="${r.duracionMin}"></td>
+            <td th:text="${r.activa ? 'Activo' : 'Inactivo'}"></td>
+            <td><a th:href="@{/admin/peliculas/{id}(id=${r.id})}">Ver y editar</a>
+                <form class="d-inline" th:if="${r.activa}" th:action="@{/admin/peliculas/{id}/desactivar(id=${r.id})}" method="post">
+                    <button class="btn btn-outline-danger btn-sm ms-2">Desactivar</button>
+                </form>
+            </td>
+        </tr></tbody>
+    </table></div>
+</section>
+</html>

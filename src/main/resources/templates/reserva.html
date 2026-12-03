@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Detalle de reserva', ~{::section})}">
+<section>
+    <h1 th:text="${'Reserva #' + reserva.id}"></h1>
+    <dl class="formulario">
+        <dt>Película</dt><dd th:text="${reserva.funcion.pelicula.titulo}"></dd>
+        <dt>Sala</dt><dd th:text="${reserva.funcion.sala}"></dd>
+        <dt>Función</dt><dd th:text="${#temporals.format(reserva.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}"></dd>
+        <dt>Entradas</dt><dd th:text="${reserva.cantidad}"></dd>
+        <dt>Estado</dt><dd th:text="${reserva.estado}"></dd>
+    </dl>
+    <form th:if="${cancelable}" th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post" class="mb-3">
+        <button class="btn btn-outline-danger">Cancelar reserva</button>
+    </form>
+    <a th:href="@{/reservas}">Volver a Mis reservas</a>
+</section>
+</html>

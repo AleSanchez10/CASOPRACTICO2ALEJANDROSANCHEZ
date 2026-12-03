@@ -1,0 +1,16 @@
+body {
+    background: #faf8f2;
+    color: #25231d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.barra, .portada { background: #242c22; color: #fff8dd; }
+.barra a { color: inherit; }
+.marca { font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+.portada { padding: clamp(2rem, 8vw, 5rem); border-radius: 1rem; }
+.portada h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+.formulario { max-width: 38rem; }
+.video { max-width: 52rem; }
+h1 { margin-bottom: 1.25rem; }
+table { --bs-table-bg: transparent !important; }

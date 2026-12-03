@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: pagina('Usuarios', ~{::section})}">
+<section>
+    <a th:href="@{/admin/usuarios}">Volver a usuarios</a>
+    <h1 th:text="${id == null ? 'Agregar registro' : 'Editar registro'}"></h1>
+    <form class="formulario" th:action="${id == null} ? @{/admin/usuarios/nuevo} : @{/admin/usuarios/{id}(id=${id})}" th:object="${datos}" method="post">
+            <div class="mb-3">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input class="form-control" id="nombre" type="text" th:field="*{nombre}" required maxlength="150">
+        <div class="text-danger" th:errors="*{nombre}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="correo">Correo</label>
+        <input class="form-control" id="correo" type="email" th:field="*{correo}" required maxlength="200">
+        <div class="text-danger" th:errors="*{correo}"></div>
+    </div>    <div class="mb-3">
+        <label class="form-label" for="clave">Contraseña (en blanco para conservarla al editar)</label>
+        <input class="form-control" id="clave" type="password" name="clave" minlength="8" maxlength="72" autocomplete="new-password">
+        <div class="text-danger" th:errors="*{clave}"></div>
+    </div><div class="mb-3"><label for="rol" class="form-label">Rol</label><select id="rol" class="form-select" th:field="*{rol}" required><option th:each="o : ${opciones}" th:value="${o.nombre}" th:text="${o.nombre}"></option></select><div th:errors="*{rol}" class="text-danger"></div></div>
+        <button class="btn btn-dark">Guardar</button>
+    </form>
+</section>
+</html>
